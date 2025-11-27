@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sistemas de Cobro & Facturación — OURO STUDIO</title>
+  <meta name="description" content="POS para restaurantes, retail, hoteles y POS móvil. Ventas, inventario, reportes y facturación en un solo panel. 100% personalizado a tu operación.">
+
+  <!-- FONTS -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Space+Grotesk:wght@300;400;500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- FAVICON -->
+  <link rel="icon" href="./assets/logo.png" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0a0a">
+
+  <style>
+    :root{
+      --bg:#0a0a0a; --surface:#111; --text:#f5f5f5; --muted:#bdbdbd; --line:#2b2b2b;
+      --radius:20px; --shadow:0 10px 30px rgba(0,0,0,.55); --maxw:1200px;
+      --hero-desktop:url("./assets/sistemas.png");
+      --hero-mobile:url("./assets/sistemas-mobile.png");
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0; background:#0a0a0a; color:var(--text);
+      font:400 16px/1.6 Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; letter-spacing:.2px}
+    a{color:var(--text); text-decoration:none}
+    .container{width:100%; max-width:var(--maxw); padding:0 24px; margin:0 auto}
+
+    /* NAV glassy */
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter:saturate(130%) blur(14px); -webkit-backdrop-filter:saturate(130%) blur(14px);
+      background:linear-gradient(180deg, rgba(15,15,15,.16), rgba(15,15,15,.08));
+      border-bottom:1px solid rgba(255,255,255,.08);
+      box-shadow:0 10px 30px rgba(0,0,0,.25);
+      transition:background .25s ease, border-color .25s ease;
+    }
+    .nav.scrolled{background:linear-gradient(180deg, rgba(15,15,15,.28), rgba(15,15,15,.14)); border-bottom-color:rgba(255,255,255,.12)}
+    .nav-inner{display:flex; align-items:center; justify-content:space-between; height:72px}
+    .brand{display:flex; align-items:center; gap:10px}
+    .brand-name{font-family:"Belleza", serif; font-weight:400; letter-spacing:.5px; font-size:20px}
+    .nav-actions{display:flex; align-items:center; gap:26px}
+    .nav a.button{padding:10px 14px; font-weight:600; opacity:.95}
+    .nav a.button:hover{opacity:1; text-decoration:underline}
+    /* Hamburguesa */
+    .menu-toggle{display:none; background:none; border:0; width:40px; height:40px; align-items:center; justify-content:center; gap:5px; flex-direction:column; cursor:pointer}
+    .menu-toggle span{display:block; width:22px; height:2px; background:#fff; transition:transform .2s ease}
+
+    /* Botones */
+    .btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:14px 18px; border-radius:14px; border:1px solid #2b2b2b; font-weight:700; letter-spacing:.02em; transition:transform .15s ease, background .25s ease, color .25s ease}
+    .btn.primary{background:#fff; color:#000}
+    .btn.primary:hover{transform:translateY(-1px)}
+    .btn.ghost:hover{background:#111}
+
+    /* HERO */
+    .hero{
+      position:relative; isolation:isolate; min-height:calc(100vh - 72px);
+      display:grid; align-items:center; overflow:hidden;
+    }
+    .hero::before{
+      content:""; position:absolute; inset:0; z-index:-2;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.42) 0%, rgba(0,0,0,.66) 55%, rgba(0,0,0,.80) 100%),
+        var(--hero-desktop) center/cover no-repeat;
+      filter:grayscale(100%);
+    }
+    @media (max-width:1020px){
+      .hero::before{
+        background:
+          linear-gradient(180deg, rgba(0,0,0,.48) 0%, rgba(0,0,0,.72) 60%, rgba(0,0,0,.85) 100%),
+          var(--hero-mobile) center/cover no-repeat;
+      }
+    }
+    .kicker{display:inline-block; font:600 12px/1 Inter; text-transform:uppercase; letter-spacing:.22em; color:#d0d0d0; border:1px solid #2b2b2b; padding:10px 12px; border-radius:999px; background:rgba(0,0,0,.25); backdrop-filter:saturate(120%) blur(2px)}
+    .h1{font-family:"Space Grotesk", Inter, sans-serif; font-weight:700; font-size:clamp(40px,6vw,68px); line-height:1.05; margin:16px 0 12px}
+    .lead{color:#e5e5e5; max-width:820px}
+    .cta-row{display:flex; gap:12px; flex-wrap:wrap; margin-top:28px}
+
+    /* Secciones */
+    .section{padding:84px 0}
+    .section h2{font-family:"Space Grotesk"; font-weight:700; font-size:clamp(26px,4vw,40px); margin:0 0 10px}
+    .sub{color:#cfcfcf; margin:0 0 28px}
+
+    /* Grid de features */
+    .grid{display:grid; grid-template-columns:repeat(12,1fr); gap:16px}
+    .card{grid-column:span 6; background:linear-gradient(180deg,#121212,#0e0e0e); border:1px solid #1f1f1f; border-radius:18px; padding:22px}
+    .card h3{margin:0 0 8px; font:600 18px/1.2 Inter; letter-spacing:.04em; text-transform:uppercase; color:#f0f0f0}
+    .card p{color:#d6d6d6}
+    .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+    .chip{border:1px dashed #2a2a2a; padding:8px 10px; border-radius:999px; font-size:12px; color:#cfcfcf}
+
+    /* Módulos */
+    .modules{display:grid; grid-template-columns:repeat(12,1fr); gap:16px}
+    .tile{grid-column:span 4; border:1px dashed #2a2a2a; border-radius:16px; padding:18px}
+    .tile strong{display:block; margin-bottom:6px}
+
+    /* Proceso */
+    .pipe{display:grid; grid-template-columns:repeat(4,1fr); gap:16px}
+    .stage{border:1px solid #1f1f1f; background:linear-gradient(180deg,#141414,#0f0f0f); border-radius:18px; padding:18px; position:relative}
+    .num{font:700 22px/1 "Space Grotesk"; color:#000; background:#fff; border-radius:10px; padding:8px 10px; display:inline-block}
+    .stage h4{margin:12px 0 8px}
+    .stage::after{content:""; position:absolute; right:-8px; top:50%; transform:translateY(-50%); width:16px; height:2px; background:#2b2b2b}
+    .stage:last-child::after{display:none}
+
+    /* Integraciones/Hardware */
+    .badges{display:grid; grid-template-columns:repeat(6,1fr); gap:12px}
+    .badge{border:1px dashed #2b2b2b; border-radius:14px; padding:12px; text-align:center; color:#d6d6d6}
+
+    .pricing{display:grid; grid-template-columns:repeat(12,1fr); gap:16px; align-items:stretch}
+    .plan{grid-column:span 4; background:linear-gradient(180deg,#141414,#0c0c0c); border:1px solid #1f1f1f; border-radius:18px; padding:22px; display:flex; flex-direction:column}
+    .plan h3{margin:0 0 6px}
+    .price{font:700 28px/1 "Space Grotesk"; margin:6px 0 14px}
+    .plan ul{margin:0 0 16px 18px; color:#d3d3d3}
+    .plan .btn{margin-top:auto; align-self:flex-start}
+
+    /* FAQ */
+    .faq{display:grid; grid-template-columns:repeat(12,1fr); gap:16px}
+    .qa{grid-column:span 6; border:1px solid #1f1f1f; border-radius:16px; padding:18px; background:linear-gradient(180deg,#111,#0d0d0d)}
+    .qa summary{cursor:pointer; font-weight:700}
+    .qa p{color:#d2d2d2}
+
+    /* CTA final */
+    .cta-final{display:grid; grid-template-columns:1.1fr .9fr; gap:20px; align-items:center; background:linear-gradient(180deg,#121212,#0f0f0f); border:1px solid #1f1f1f; border-radius:22px; padding:28px}
+    .cta-panel{border:1px dashed #2b2b2b; border-radius:16px; padding:18px; color:#d0d0d0}
+    .cta-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+
+    /* Modal WhatsApp */
+    .modal{position:fixed; inset:0; display:none; place-items:center; z-index:1000; background:rgba(0,0,0,.6); backdrop-filter:saturate(110%) blur(4px); padding:24px}
+    .modal.is-open{display:grid}
+    .modal-card{width:min(560px, 100%); background:linear-gradient(180deg,#141414,#0f0f0f); border:1px solid #1f1f1f; border-radius:18px; box-shadow:var(--shadow); padding:22px}
+    .modal-head{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:8px}
+    .modal-head h3{margin:0; font:700 20px/1 "Space Grotesk"}
+    .close{background:transparent; border:1px solid #2b2b2b; padding:8px 10px; border-radius:12px; color:#e9e9e9; cursor:pointer}
+    .modal-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px}
+    .muted{color:#bdbdbd; font-size:14px}
+
+    /* Marquee */
+    .marquee{overflow:hidden; border-block:1px solid #1a1a1a; background:#0d0d0d}
+    .marquee-track{display:flex; gap:40px; padding:14px 0; animation:scroll 32s linear infinite}
+    .marquee b{font:600 12px/1 Inter; text-transform:uppercase; letter-spacing:.26em; color:#cfcfcf; white-space:nowrap}
+    @keyframes scroll{to{transform:translateX(-50%)}}
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .menu-toggle{display:inline-flex}
+      .nav-inner{gap:10px}
+      .nav-actions{
+        position:fixed; top:72px; right:16px; background:rgba(13,13,13,.9);
+        border:1px solid #1f1f1f; border-radius:16px; padding:8px; display:none; flex-direction:column; gap:8px
+      }
+      .nav-actions.open{display:flex}
+      .nav a.button{padding:12px 14px}
+
+      .card{grid-column:span 12}
+      .tile{grid-column:span 12}
+      .pipe{grid-template-columns:1fr}
+      .stage::after{display:none}
+      .badges{grid-template-columns:repeat(3,1fr)}
+      .plan{grid-column:span 12}
+      .qa{grid-column:span 12}
+      .cta-final{grid-template-columns:1fr}
+      .cta-actions .btn{width:100%}
+    }
+    @media (max-width:560px){
+      .badges{grid-template-columns:repeat(2,1fr)}
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand"><span class="brand-name">OURO.</span></a>
+
+      <button class="menu-toggle" aria-expanded="false" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-actions">
+        <a class="button" href="index.html#servicios">Servicios</a>
+        <a class="button" href="index.html#proceso">Proceso</a>
+        <a class="button" href="index.html#sistemas">Sistemas</a>
+        <a class="button" href="index.html#automatizaciones">Automatizaciones</a>
+        <a class="button" href="index.html#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <span class="kicker">Sistemas de Cobro & Facturación</span>
+      <h1 class="h1">POS listo para vender<br>con control total y reportes claros.</h1>
+      <p class="lead">
+        Restaurantes, retail, hoteles y POS móvil. Vende más rápido, controla inventario y factura sin fricción,
+        todo en un solo panel. <strong>Desarrollamos e instalamos el sistema 100% a medida de tu operación</strong>,
+        personalizado según tus flujos, hardware y objetivos.
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" href="index.html#contacto">Contactar ahora</a>
+        <a class="btn ghost" href="#features">Ver módulos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES por rubro -->
+  <section id="features" class="section">
+    <div class="container">
+      <h2>Soluciones por rubro</h2>
+      <p class="sub">
+        Configuramos y adaptamos el sistema a tus procesos para que sea útil desde el día uno:
+        <strong>100% personalizado</strong> a la necesidad del cliente.
+      </p>
+      <div class="grid">
+        <article class="card">
+          <h3>Restaurantes</h3>
+          <p>Orden en mesa, para llevar, delivery; cuentas divididas; impresión a cocina/bar; control de menús y combos.</p>
+          <div class="chips">
+            <span class="chip">POS táctil</span><span class="chip">Múltiples salones</span><span class="chip">Delivery</span>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Tiendas / Retail</h3>
+          <p>Códigos de barra, variaciones (talla/color), devoluciones y reportes de ventas diarios/mensuales.</p>
+          <div class="chips">
+            <span class="chip">Inventario</span><span class="chip">Códigos de barra</span><span class="chip">Promos</span>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Hoteles</h3>
+          <p>Check-in/out, cargos a habitación, integración con restaurante y reporte de ocupación.</p>
+          <div class="chips">
+            <span class="chip">PMS básico</span><span class="chip">Cargos cruzados</span><span class="chip">Auditoría</span>
+          </div>
+        </article>
+        <article class="card">
+          <h3>POS móvil</h3>
+          <p>Cobros en ferias y eventos, sincronización en la nube, catálogo rápido y recibos digitales.</p>
+          <div class="chips">
+            <span class="chip">Offline-first</span><span class="chip">Nube</span><span class="chip">Recibos</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÓDULOS -->
+  <section class="section">
+    <div class="container">
+      <h2>Módulos incluidos</h2>
+      <p class="sub">Activa solo lo que necesitas y escálalo cuando crezcas.</p>
+      <div class="modules">
+        <div class="tile"><strong>Ventas</strong> Tickets, descuentos, cierres de caja.</div>
+        <div class="tile"><strong>Inventario</strong> Stock, alertas, vales y mermas.</div>
+        <div class="tile"><strong>Clientes</strong> Historial, créditos, listas de precios.</div>
+        <div class="tile"><strong>Facturación</strong> Emisión, envío por email/WhatsApp.</div>
+        <div class="tile"><strong>Reportes</strong> Diario/mensual, productos, usuarios.</div>
+        <div class="tile"><strong>Usuarios</strong> Roles, permisos y bitácora.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section class="section">
+    <div class="container">
+      <h2>Proceso de implementación</h2>
+    <p class="sub">De 3 a 7 días hábiles según la complejidad y migración de datos.</p>
+      <div class="pipe">
+        <div class="stage"><span class="num">01</span><h4>Levantamiento</h4><p>Requerimientos, rubro y roles de usuarios.</p></div>
+        <div class="stage"><span class="num">02</span><h4>Configuración</h4><p>Impuestos, productos, impresoras, cajas.</p></div>
+        <div class="stage"><span class="num">03</span><h4>Pruebas</h4><p>Flujos reales y ajuste de permisos/reportes.</p></div>
+        <div class="stage"><span class="num">04</span><h4>Capacitación</h4><p>Sesión al equipo y guía breve de uso.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTEGRACIONES & HARDWARE -->
+  <section class="section">
+    <div class="container">
+      <h2>Integraciones & Hardware</h2>
+      <p class="sub">Funciona con dispositivos estándar y pasarelas de pago populares.</p>
+      <div class="badges">
+        <div class="badge">Impresoras térmicas</div>
+        <div class="badge">Cajones de dinero</div>
+        <div class="badge">Lectores de código</div>
+        <div class="badge">Stripe / PayPal</div>
+        <div class="badge">WhatsApp / Email</div>
+        <div class="badge">Google Sheets</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- (Sección de PLANES eliminada según pedido) -->
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="container">
+      <h2>Preguntas frecuentes</h2>
+      <div class="faq">
+        <details class="qa">
+          <summary>¿Puedo usar mi impresora actual?</summary>
+          <p>Sí, trabajamos con modelos térmicos comunes (USB/LAN). Verificamos compatibilidad durante el levantamiento.</p>
+        </details>
+        <details class="qa">
+          <summary>¿Hay soporte y mantenimiento?</summary>
+          <p>Ofrecemos planes mensuales opcionales según cantidad de cajas, volumen y SLA requerido.</p>
+        </details>
+        <details class="qa">
+          <summary>¿Puedo migrar mis productos/clientes?</summary>
+          <p>Sí, mediante planillas (CSV/Sheets). Incluimos una plantilla y validamos formatos antes de importar.</p>
+        </details>
+        <details class="qa">
+          <summary>¿Funciona sin internet?</summary>
+          <p>El sistema soporta modos offline para cobros puntuales y sincroniza cuando recupera conexión.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <b>POS</b><b>Facturación</b><b>Inventario</b><b>Reportes</b><b>Restaurantes</b><b>Retail</b><b>Hoteles</b><b>POS móvil</b>
+      <b>Integraciones</b><b>Stripe</b><b>PayPal</b><b>WhatsApp</b>
+      <b>POS</b><b>Facturación</b><b>Inventario</b><b>Reportes</b><b>Restaurantes</b><b>Retail</b><b>Hoteles</b><b>POS móvil</b>
+      <b>Integraciones</b><b>Stripe</b><b>PayPal</b><b>WhatsApp</b>
+    </div>
+  </div>
+
+  <!-- CTA FINAL -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-final">
+        <div>
+          <h2>¿Listos para vender mejor?</h2>
+          <p class="sub">Cuéntanos tu rubro, cajas e impresoras. Te damos un alcance exacto y tiempos.</p>
+          <div class="cta-actions">
+            <a class="btn primary" href="index.html#contacto">Contactar ahora</a>
+            <a class="btn ghost" href="index.html">Volver al sitio</a>
+          </div>
+        </div>
+        <div class="cta-panel">
+          <strong>Checklist rápido</strong>
+          <ul style="margin:10px 0 0 18px">
+            <li>Número de cajas y sucursales</li>
+            <li>Tipos de productos/servicios</li>
+            <li>Hardware disponible</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container" style="display:flex; gap:24px; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; border-top:1px solid #1a1a1a; padding:36px 0 60px; color:#cfcfcf">
+      <div class="brand"><span class="brand-name">OURO.</span></div>
+      <small>© <span id="y"></span> OURO STUDIO — Minimalismo futurista en blanco & negro.</small>
+      <small><a href="index.html#contacto">Contacto</a></small>
+    </div>
+  </footer>
+
+  <!-- MODAL WhatsApp -->
+  <div class="modal" id="modal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="m-title">
+      <div class="modal-head">
+        <h3 id="m-title">Habla con nosotros por WhatsApp</h3>
+        <button class="close" id="m-close" aria-label="Cerrar">Cerrar</button>
+      </div>
+      <div class="modal-body">
+        <p id="m-text" class="muted">Hablemos por WhatsApp para confirmar alcance y disponibilidad.</p>
+        <div class="modal-actions">
+          <a id="m-whatsapp" class="btn primary" target="_blank" rel="noopener">Ir a WhatsApp</a>
+          <a id="m-form" class="btn ghost" href="index.html#contacto">Seguir con formulario</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Año
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // Header glassy más sólido al hacer scroll
+    const nav = document.getElementById('nav');
+    const onScroll = () => { if(window.scrollY > 6) nav.classList.add('scrolled'); else nav.classList.remove('scrolled'); };
+    onScroll(); window.addEventListener('scroll', onScroll);
+
+    // Menú móvil
+    const toggle = document.querySelector('.menu-toggle');
+    const menu = document.querySelector('.nav-actions');
+    if(toggle && menu){
+      toggle.addEventListener('click', ()=>{
+        const isOpen = menu.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(isOpen));
+      });
+      menu.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=>{
+        if(menu.classList.contains('open')){ menu.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); }
+      }));
+    }
+
+    // Modal WhatsApp (genérico)
+    const WHATSAPP_PHONE = '18492014551';
+    const modal = document.getElementById('modal');
+    const mClose = document.getElementById('m-close');
+    const mWhats = document.getElementById('m-whatsapp');
+
+    function openModal(msg){
+      const text = msg || 'Hola OURO, quiero un sistema de cobro 100% personalizado para mi negocio.';
+      const encoded = encodeURIComponent(text);
+      mWhats.href = `https://wa.me/${WHATSAPP_PHONE}?text=${encoded}`;
+      modal.classList.add('is-open'); document.body.style.overflow = 'hidden';
+    }
+    function closeModal(){ modal.classList.remove('is-open'); document.body.style.overflow = ''; }
+
+    // mClose/cerrar
+    mClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e)=>{ if(e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeModal(); });
+
+  </script>
+</body>
+</html>
